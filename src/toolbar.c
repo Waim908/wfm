@@ -69,7 +69,8 @@ void createToolButtons() {
     // 这三个按钮画的是内嵌素材（res/terminal.ico / computer.ico / regedit.ico），
     // 和上面 8 个一样走 LoadImage —— 不再去读系统 cmd.exe / explorer.exe，
     // 也就没有了那次 PE 解析（以及为它做的一整套「首帧后再补图标」的延迟机制）。
-    // Regedit 用自绘图标，不碰 Wine 的 regedit.exe（那张图案来自改过的 Tango 素材）。
+    // Regedit 用 Tango 的 application-pgp-keys，不碰 Wine 的 regedit.exe
+    // （那张图案是改过的 Tango 素材，来源与许可都说不清）。
     ImageList_AddIcon(hImageList, uiIcons[ICON_CMD]);
     ImageList_AddIcon(hImageList, uiIcons[ICON_EXPLORER]);
     ImageList_AddIcon(hImageList, uiIcons[ICON_REGEDIT]);

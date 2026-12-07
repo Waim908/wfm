@@ -29,7 +29,8 @@
 // 源素材 res/Utilities-terminal-tango.svg / res/Computer-tango.svg，见 res/about-tango.txt。
 #define IDI_TERMINAL 126
 #define IDI_COMPUTER 127
-// 注册表编辑器按钮的图案，本项目自绘（res/regedit.svg），避免引入 GPL 图标集。
+// 注册表编辑器按钮的图案，取自 Tango 图标集的 application-pgp-keys
+// （源素材 res/Application-pgp-keys.svg，授权说明见 res/about-tango.txt）。
 #define IDI_REGEDIT 129
 
 #define IDI_PRELOADER_1 201
@@ -159,7 +160,7 @@ void ensureComInitialized(void);
 #endif
 
 #define APP_NAME L"Winlator File Manager"
-#define APP_VERSION L"1.5-mod.3.0.1"
+#define APP_VERSION L"1.5-mod.3.0.2"
 #define APP_DEV_NAME L"BrunoSX"
 
 // 关于对话框最后一行显示的附加说明。默认留空，需要时可以在这里填一段文字，

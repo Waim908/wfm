@@ -7,7 +7,7 @@ static wchar_t desktopPath[MAX_PATH] = {0};
 static wchar_t personalPath[MAX_PATH] = {0};
 static wchar_t userProfilePath[MAX_PATH] = {0}; // 新增：用户目录路径
 static wchar_t tempPath[MAX_PATH] = {0};        // %TEMP%：侧边栏「临时文件夹」入口
-static wchar_t startMenuPath[MAX_PATH] = {0};   // 开始菜单（CSIDL_PROGRAMS）
+static wchar_t startMenuPath[MAX_PATH] = {0};   // 开始菜单（CSIDL_STARTMENU）
 static wchar_t* userProfileNodeName = NULL;     // 用于指针识别
 
 wchar_t* getDesktopPath() {
@@ -236,8 +236,10 @@ void initFileNodes() {
     size_t tempPathLen = wcslen(tempPath);
     if (tempPathLen > 3 && tempPath[tempPathLen - 1] == L'\\') tempPath[tempPathLen - 1] = L'\0';
 
-    // 开始菜单：CSIDL_PROGRAMS 就是「开始菜单 → 程序」那一层，快捷方式全在这里
-    SHGetFolderPath(NULL, CSIDL_PROGRAMS, NULL, SHGFP_TYPE_CURRENT, startMenuPath);
+    // 开始菜单：CSIDL_STARTMENU 是开始菜单根目录本身，快捷方式散落在它下面的
+    // 「程序」等子目录里。不要用 CSIDL_PROGRAMS —— 那已经多下了一层，
+    // 入口点进去就只剩「程序」里面的内容，看不到同级的其它项。
+    SHGetFolderPath(NULL, CSIDL_STARTMENU, NULL, SHGFP_TYPE_CURRENT, startMenuPath);
 
     // 创建顶级节点
     struct FileNode* desktopNode = allocFileNode(lc_str.desktop, TYPE_DESKTOP);

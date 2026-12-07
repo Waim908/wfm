@@ -130,7 +130,7 @@ static void updateTreeItems() {
                 break;
             }
             case TYPE_STARTMENU:
-                SHGetSpecialFolderLocation(NULL, CSIDL_PROGRAMS, &pidl);
+                SHGetSpecialFolderLocation(NULL, CSIDL_STARTMENU, &pidl);
                 break;
             default:
                 break;
